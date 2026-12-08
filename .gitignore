@@ -42,3 +42,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Guest data must never be committed (names, phones, personal RSVP links).
+# Guest lists live only in Supabase; spreadsheets exported from Assessoria VIP stay local.
+*.xlsx
+*.xls
+*.csv
