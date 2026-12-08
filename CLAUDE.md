@@ -75,6 +75,8 @@ Components consume the active region's strings via `useLanguage().config.content
 - `listInvites()` / `getInviteLink(id)` → back the type-to-filter guest dropdown of the RSVP section.
 - `findInvite(query)` → looks up a guest's personal Assessoria VIP RSVP link by full name or phone via the `find_invite()` DB function (table `invites` has RLS with no policies; see `supabase_invites_schema.sql`). Guest data is loaded straight into Supabase from the exported spreadsheet and must never be committed to the repo.
 
+Keep-alive: the free Supabase plan pauses a project after ~7 days without activity (the site then silently loses RSVPs, gifts and the guest dropdown). `vercel.json` has a daily cron hitting `GET /api/keepalive`, which runs a tiny `find_invite` query. If the site ever shows empty guest lists or failed saves, first check the project is not `INACTIVE` (Supabase MCP `get_project` / `restore_project`).
+
 Payments: there is **no card/Stripe flow** (removed on purpose). Brazil pays by Pix (real BR Code from `siteConfig.pix`), Argentina by bank transfer (ARS CVU + USD CBU), international guests by UK bank transfer (GBP) — all in `siteConfig`. The "I already paid" buttons only record the gift in `gift_messages`; they do not verify payment, so check the bank accounts.
 
 ### Database
