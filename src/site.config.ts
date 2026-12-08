@@ -294,19 +294,19 @@ export const siteConfig = {
           name: 'Ir junto com os noivos para a lua de mel',
           description:
             'Toalha de praia incluída. Apartamento separado, prometemos.',
-          price: 5000,
+          price: 40000,
         },
         ar: {
           name: 'Acompañar a los novios en la luna de miel',
           description:
             'Toalla de playa incluida. Departamento aparte, lo prometemos.',
-          price: 3000000,
+          price: 11400000,
         },
         en: {
           name: 'Join the couple on their honeymoon',
           description:
             'Beach towel included. Separate apartment, we promise.',
-          price: 2000,
+          price: 5400,
         },
       },
     },
